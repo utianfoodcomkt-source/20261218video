@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>勇孝主廚北上辦桌・分鏡確認表</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#faf6f0;--card:#fff;--text:#2b2118;--muted:#7a6a5b;--line:#e6dccf;--accent:#b3261e;--head:#f1e6d6}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1511;--card:#251d17;--text:#f1e8dc;--muted:#a8978a;--line:#3a2f27;--accent:#ff7a6e;--head:#33281f}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.6}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 48px}
+h1{margin:0 0 4px;font-size:1.6rem}
+.sub{color:var(--muted);margin:0 0 16px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.prog{flex:1;min-width:180px;height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;padding:4px 12px;cursor:pointer}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card);margin-bottom:20px}
+table{border-collapse:collapse;width:100%;min-width:860px;font-size:.92rem}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--head);white-space:nowrap}
+tr.sec td{background:var(--head);font-weight:700;color:var(--accent)}
+td.n{font-weight:700;color:var(--accent);white-space:nowrap}
+td.c{text-align:center;width:64px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
+tr.done td:not(.c){opacity:.55}
+.tag{border:1px solid var(--line);border-radius:6px;padding:0 8px;font-size:.82rem;white-space:nowrap}
+h2{font-size:1.1rem;margin:20px 0 8px}
+.chk{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 20px}
+.chk label{display:block;padding:4px 0;cursor:pointer}
+.note{color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+<h1>勇孝主廚北上辦桌・分鏡確認表</h1>
+<p class="sub">勾選「確認」代表分鏡已審核，勾選「拍攝」代表已拍完。</p>
+<div class="bar"><div class="prog"><i id="pb"></i></div><span id="pt"></span><button id="rs">全部重設</button></div>
+<h2>前期確認</h2>
+<div class="chk" id="pre"></div>
+<h2>分鏡表</h2>
+<div class="wrap"><table>
+<thead><tr><th>#</th><th>確認</th><th>拍攝</th><th>景別</th><th>運鏡</th><th>畫面內容</th><th>聲音／收音</th><th>秒數</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<h2>後期確認</h2>
+<div class="chk" id="post"></div>
+<p class="note">勾選狀態儲存在這台裝置的瀏覽器裡，不會同步給其他人。多人協作請改用 GitHub Issue 或試算表。</p>
+</main>
+<script>
+var D=[
+["一、開場：從家鄉出發"],
+[1,"大遠景","固定／延時","清晨屏東街景、市場、日出，建立在地感","環境音、雞鳴、市場聲",15],
+[2,"特寫","手持","主廚磨刀、繫圍裙、整理刀具箱；旁白「這次要把辦桌端到台北」","刀石摩擦聲、旁白",20],
+[3,"中景","手持跟拍","食材與大鍋、爐具搬上車，呈現搬家式陣仗","搬運聲、團隊對話",15],
+[4,"大遠景","空拍／車內延時","車隊上國道，轉場到台北天際線","配樂漸強",15],
+["二、備料：辦桌的底氣"],
+[5,"全景","俯拍","市場採買或食材到貨，強調新鮮與份量","現場音",15],
+[6,"大特寫","微距／慢動作","切、剁、醃、燉的刀工與食材細節","清脆收音為主",25],
+[7,"全景","橫移","幫手們各就各位，呈現團隊分工","備料聲、喊話",15],
+[8,"特寫","固定","主廚試味道，皺眉或點頭的表情","安靜、一句評語",10],
+["三、現場：把辦桌搬進台北"],
+[9,"全景","延時","棚架、圓桌、紅色塑膠椅搭設過程","配樂、搭設聲",20],
+[10,"遠景","固定構圖","台北高樓與傳統辦桌道具並置的對比","環境音",10],
+[11,"特寫","高速慢動作","大火翻炒、鍋氣與蒸氣升騰","爐火轟聲、鍋鏟聲",15],
+[12,"中景","手持快剪","後場喊單、傳菜、擦盤緣的緊張節奏","喊單聲、碗盤聲",20],
+["四、上菜：高潮段落"],
+[13,"特寫","緩推／旋轉","每道菜的英雄鏡頭，熱氣與醬汁光澤","配樂、細微油煎聲",30],
+[14,"全景","俯拍","整桌菜上桌，一覽全貌","上桌聲、驚呼",10],
+[15,"特寫","雙機位","藝人第一口的反應與驚喜、笑場","現場原音",25],
+[16,"中景","手持","藝人與主廚簡短互動或訪談，如「像小時候的辦桌」","訪談收音（領夾麥）",30],
+[17,"全景","搖攝","圍桌碰杯、夾菜、談笑，人情味滿桌","笑聲、碰杯聲",20],
+["五、收尾：餘韻"],
+[18,"特寫","固定","空盤與杯盤狼藉，暗示盡興","配樂轉柔",10],
+[19,"中景","固定","主廚與藝人合照、握手致謝","現場音",10],
+[20,"特寫","固定","主廚獨白，談這趟北上的意義","訪談收音",25],
+[21,"遠景","空拍／固定","收車、台北夜景，淡出後接字卡（品牌、日期、感謝名單）","配樂收尾",15]
+];
+var PRE=["分鏡腳本經導演確認","藝人肖像授權取得","場地確認（電力、排煙、搭棚許可）","雙機位與收音設備備齊","拍攝日程與人員分工確認"];
+var POST=["初剪完成","調色與混音完成","字卡與感謝名單核對","藝人與品牌方審片通過","成片輸出（16:9 與 9:16）"];
+var S={};
+try{S=JSON.parse(localStorage.getItem("banquet-sb")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("banquet-sb",JSON.stringify(S))}catch(e){}}
+function box(k){return '<input type="checkbox" data-k="'+k+'"'+(S[k]?' checked':'')+'>'}
+var h="";
+D.forEach(function(r){
+ if(r.length===1){h+='<tr class="sec"><td colspan="8">'+r[0]+'</td></tr>';return;}
+ h+='<tr data-r="'+r[0]+'"><td class="n">'+r[0]+'</td><td class="c">'+box("c"+r[0])+'</td><td class="c">'+box("s"+r[0])+'</td><td><span class="tag">'+r[1]+'</span></td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td><td>'+r[5]+' 秒</td></tr>';
+});
+document.getElementById("rows").innerHTML=h;
+function list(a,p){return a.map(function(t,i){return '<label>'+box(p+i)+' '+t+'</label>'}).join("")}
+document.getElementById("pre").innerHTML=list(PRE,"p");
+document.getElementById("post").innerHTML=list(POST,"q");
+function refresh(){
+ var all=document.querySelectorAll("input[data-k]"),n=0;
+ all.forEach(function(b){if(b.checked)n++});
+ document.getElementById("pb").style.width=(n/all.length*100)+"%";
+ document.getElementById("pt").textContent="已完成 "+n+" / "+all.length;
+ document.querySelectorAll("tr[data-r]").forEach(function(tr){
+  tr.classList.toggle("done",!!S["s"+tr.dataset.r]);
+ });
+}
+document.addEventListener("change",function(e){
+ var k=e.target.dataset&&e.target.dataset.k;
+ if(!k)return;
+ S[k]=e.target.checked;save();refresh();
+});
+document.getElementById("rs").onclick=function(){
+ if(!this.dataset.sure){this.dataset.sure=1;this.textContent="再按一次確認重設";return;}
+ S={};save();
+ document.querySelectorAll("input[data-k]").forEach(function(b){b.checked=false});
+ this.textContent="全部重設";delete this.dataset.sure;refresh();
+};
+refresh();
+</script>
+</body>
+</html>
